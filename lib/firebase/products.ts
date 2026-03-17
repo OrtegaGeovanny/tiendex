@@ -59,16 +59,52 @@ export async function searchProductsByName(
 ): Promise<Product[]> {
   try {
     const productsRef = collection(db, `stores/${storeId}/products`)
-    const q = query(
-      productsRef,
-      where('name', '>=', searchTerm.toUpperCase()),
-      where('name', '<=', searchTerm.toUpperCase() + '\uf8ff')
-    )
+    const q = query(productsRef, orderBy('name', 'asc'))
     const querySnapshot = await getDocs(q)
+
+    const normalizeText = (text: string) =>
+      text
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+
+    const searchTermNormalized = normalizeText(searchTerm)
+    const searchWords = searchTermNormalized
+      .split(' ')
+      .filter(w => w.length > 0)
+
+    console.log(
+      'Buscando:',
+      searchTerm,
+      'Normalizado:',
+      searchTermNormalized,
+      'Palabras:',
+      searchWords
+    )
 
     const products: Product[] = []
     querySnapshot.forEach(doc => {
-      products.push({ id: doc.id, ...doc.data() } as Product)
+      const product = { id: doc.id, ...doc.data() } as Product
+      const productNameNormalized = normalizeText(product.name)
+
+      console.log(
+        'Producto:',
+        product.name,
+        'Normalizado:',
+        productNameNormalized
+      )
+
+      const allWordsFound = searchWords.every(word =>
+        productNameNormalized.includes(word)
+      )
+
+      if (allWordsFound) {
+        console.log('Coincide:', product.name)
+        products.push(product)
+      }
     })
 
     return products

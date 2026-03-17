@@ -12,6 +12,7 @@ import {
   NotificationPanel,
   NotificationBadge,
 } from '@/components/NotificationPanel'
+import { VoiceChat } from '@/components/VoiceChat'
 import {
   LayoutDashboard,
   Users,
@@ -98,9 +99,7 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
           <div className="flex items-center justify-center h-16 border-b border-gray-200">
             <Link href="/dashboard" className="flex items-center space-x-2">
               <Store className="w-8 h-8 text-indigo-600" />
-              <span className="text-xl font-bold text-gray-900">
-                Tiendex
-              </span>
+              <span className="text-xl font-bold text-gray-900">Tiendex</span>
             </Link>
           </div>
 
@@ -156,9 +155,7 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
             </button>
             <Link href="/dashboard" className="flex items-center space-x-2">
               <Store className="w-6 h-6 text-indigo-600" />
-              <span className="text-lg font-bold text-gray-900">
-                Tiendex
-              </span>
+              <span className="text-lg font-bold text-gray-900">Tiendex</span>
             </Link>
           </div>
 
@@ -379,6 +376,8 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
         isOpen={notificationPanelOpen}
         onClose={closeNotificationPanel}
       />
+
+      <VoiceChat />
     </div>
   )
 }
